@@ -1,12 +1,15 @@
-import { Injectable } from '@nestjs/common';
-import { FileTokenStore } from './token-store/file-token.store';
-import { Token } from './token-store/token-store.interface';
+import { Inject, Injectable } from '@nestjs/common';
+import {
+  type ITokenStore,
+  Token,
+  TOKEN_STORE,
+} from './token-store/token-store.interface';
 
 @Injectable()
 export class AuthService {
-  constructor(private fileTokenService: FileTokenStore) {}
+  constructor(@Inject(TOKEN_STORE) private readonly tokenStore: ITokenStore) {}
 
   saveToken(token: Token) {
-    return this.fileTokenService.save(token);
+    return this.tokenStore.save(token);
   }
 }

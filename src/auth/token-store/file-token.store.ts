@@ -11,8 +11,8 @@ export class FileTokenStore implements ITokenStore {
 
     try {
       await fs.writeFile(this.tokenFilePath, data);
-    } catch {
-      console.log('error writing file!!!!');
+    } catch (error) {
+      console.log('error writing file!!!!', error);
     }
   }
   async load() {
@@ -20,8 +20,8 @@ export class FileTokenStore implements ITokenStore {
       const jsonString = await fs.readFile(this.tokenFilePath, 'utf8');
 
       return JSON.parse(jsonString) as Token;
-    } catch {
-      console.log('error reading file!!!!');
+    } catch (error) {
+      console.log('error reading file!!!!', error);
       return null;
     }
   }
@@ -29,8 +29,11 @@ export class FileTokenStore implements ITokenStore {
     try {
       await fs.unlink(this.tokenFilePath);
       console.log(`Successfully deleted ${this.tokenFilePath}`);
-    } catch {
-      console.error(`Error: The file ${this.tokenFilePath} does not exist.`);
+    } catch (error) {
+      console.error(
+        `Error: The file ${this.tokenFilePath} does not exist.`,
+        error,
+      );
     }
   }
 
@@ -38,7 +41,8 @@ export class FileTokenStore implements ITokenStore {
     try {
       const token = await this.load();
       return token !== null;
-    } catch {
+    } catch (error) {
+      console.error('Error checking if token exists:', error);
       return false;
     }
   }
