@@ -5,7 +5,7 @@ export class TokenDto {
   refresh_token: string;
 
   @IsNotEmpty()
-  expires_in: number;
+  expiry_date: number;
 
   @IsNotEmpty()
   access_token: string;

@@ -101,7 +101,7 @@ export class AuthService {
     // Add a 5 minute buffer before actual expiry
     // This prevents a token expiring mid-request
     const fiveMinutesFromNow = Date.now() + 5 * 60 * 1000;
-    const isExpired = tokens.expires_in! < fiveMinutesFromNow;
+    const isExpired = tokens.expiry_date! < fiveMinutesFromNow;
 
     if (isExpired) {
       this.logger.log('Token expired - refreshing silently');
@@ -112,11 +112,15 @@ export class AuthService {
   }
 
   async revokeAccess(): Promise<void> {
+    // This will refresh the access_token if expired before we try to revoke it
+    await this.getAuthenticatedClient();
+
     const tokens = await this.tokenStore.load();
-    if (tokens?.access_token) {
+    const tokenToRevoke = tokens?.refresh_token ?? tokens?.access_token;
+
+    if (tokenToRevoke) {
       // Tell Google to invalidate this token on their side
-      console.log('Revoking token with Google::::::', this.oauth2Client);
-      await this.oauth2Client.revokeToken(tokens.access_token);
+      await this.oauth2Client.revokeToken(tokenToRevoke);
     }
     // Remove token.json from disk
     await this.tokenStore.clear();

@@ -1,9 +1,10 @@
 import { Module } from '@nestjs/common';
 import { McpResolver } from './mcp.resolver';
 import { McpModule as NestMcpModule } from '@nestjs-mcp/server';
+import { CalendarModule } from 'src/calendar/calendar.module';
 
 @Module({
-  imports: [NestMcpModule.forFeature()],
+  imports: [NestMcpModule.forFeature(), CalendarModule],
   providers: [McpResolver],
 })
 export class McpModule {}

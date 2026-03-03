@@ -38,6 +38,8 @@ export class AuthController {
 
     await this.authService.exchangeCodeForTokens(code);
 
+    // TODO: redirect back to the frontend app or just send a success message
+
     return res.status(HttpStatus.OK).json({
       message: 'Authentication successful - token saved',
     });

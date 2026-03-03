@@ -28,7 +28,7 @@ export class CalendarService {
     });
   }
 
-  async getCalendarInfo() {
+  async getPrimaryCalendar() {
     const calendar = await this.getCalendarClient();
 
     const response = await calendar.calendars.get({
