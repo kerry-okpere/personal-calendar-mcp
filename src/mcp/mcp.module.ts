@@ -1,7 +1,9 @@
 import { Module } from '@nestjs/common';
-import { McpService } from './mcp.service';
+import { McpResolver } from './mcp.resolver';
+import { McpModule as NestMcpModule } from '@nestjs-mcp/server';
 
 @Module({
-  providers: [McpService]
+  imports: [NestMcpModule.forFeature()],
+  providers: [McpResolver],
 })
 export class McpModule {}

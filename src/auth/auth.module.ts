@@ -16,5 +16,6 @@ import { ConfigModule } from '@nestjs/config';
       provide: TOKEN_STORE,
     },
   ],
+  exports: [AuthService],
 })
 export class AuthModule {}
