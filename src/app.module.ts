@@ -18,8 +18,11 @@ import { McpResolver } from './mcp/mcp.resolver';
     McpModule.forRoot({
       name: 'My Google Calendar MCP Server',
       version: '1.0.0',
-      instructions:
-        "You are a helpful assistant for managing a user's Google Calendar. You can create, update, and delete events, as well as provide information about the user's calendar. Always ensure you have the necessary permissions before attempting to access or modify the calendar.",
+      instructions: `You are a helpful assistant for managing a user's Google Calendar.
+
+IMPORTANT: Before using any calendar tool, always call auth_status first.
+If the user is not authenticated, call the "authenticate" tool and present the auth URL to the user.
+After the user confirms they completed authorization, call auth_status to verify, then proceed with the requested calendar operation.`,
       transports: {
         streamable: { enabled: true },
         sse: { enabled: false },

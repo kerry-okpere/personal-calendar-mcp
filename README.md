@@ -145,3 +145,35 @@ Safe-mode rules
 Add these scopes on the consent screen:
 https://www.googleapis.com/auth/calendar
 https://www.googleapis.com/auth/calendar.events
+
+
+<!-- TODO: -->
+The Correct Pattern: Interrupt the Agent, Return an Auth URL
+When tokens don't exist for the user, your MCP server does not crash — it returns a special "needs authentication" response. Your LangChain backend catches this, stops the agent, and sends the OAuth URL back to the frontend for the user to click. After they authenticate, the agent resumes.
+## The Full Flow End to End
+```
+1. User: "Schedule a meeting tomorrow 2pm"
+         ↓
+2. LangChain agent → calls schedule_meeting MCP tool (with X-User-Id header)
+         ↓
+3. NestJS: no token for this user
+         ↓  returns { needs_auth: true, auth_url: "..." }
+         ↓
+4. LangChain backend → returns { type: "needs_auth", auth_url } to frontend
+         ↓
+5. Frontend shows: "Connect Google Calendar" button linking to auth_url
+         ↓
+6. User clicks → browser hits /auth/google?userId=user_123
+         ↓
+7. NestJS redirects browser → Google consent screen
+         ↓
+8. User clicks Allow → Google hits /auth/callback?code=...&state=user_123
+         ↓
+9. NestJS saves token keyed to user_123 → redirects to frontend /auth-success
+         ↓
+10. User sends message again: "Schedule a meeting tomorrow 2pm"
+         ↓
+11. LangChain agent → calls MCP tool → token found → Calendar API called ✅
+         ↓
+12. Agent responds: "Done! Meeting scheduled for tomorrow at 2pm."
+
