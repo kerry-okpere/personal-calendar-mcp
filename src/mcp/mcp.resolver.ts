@@ -18,6 +18,44 @@ export class McpResolver {
     private readonly authService: AuthService,
   ) {}
 
+  // @Tool({
+  //   name: 'authenticate',
+  //   description:
+  //     'Initiates Google OAuth authentication. Returns an auth URL that the user must visit to grant calendar access. After visiting the URL, call auth_status to check if authentication completed.',
+  //   paramsSchema: {},
+  // })
+  // async authenticate(): Promise<CallToolResult> {
+  //   const isAuthenticated = await this.authService.isAuthenticated();
+
+  //   if (isAuthenticated) {
+  //     return {
+  //       content: [
+  //         {
+  //           type: 'text',
+  //           text: 'Already authenticated. You can proceed with calendar operations.',
+  //         },
+  //       ],
+  //     };
+  //   }
+
+  //   const authUrl = this.authService.generateAuthURL();
+
+  //   return {
+  //     content: [
+  //       {
+  //         type: 'text',
+  //         text: [
+  //           'Authentication required. Please open the following URL in a browser to authorize access:',
+  //           '',
+  //           authUrl,
+  //           '',
+  //           'After completing authorization, call the auth_status tool to confirm authentication was successful.',
+  //         ].join('\n'),
+  //       },
+  //     ],
+  //   };
+  // }
+
   @Tool({
     name: 'get_primary_calendar',
     description:

@@ -21,7 +21,11 @@ export class FileTokenStore implements ITokenStore {
 
       return JSON.parse(jsonString) as Token;
     } catch (error) {
-      console.log('error reading file!!!!', error);
+      if (error.code === 'ENOENT') {
+        return null;
+      }
+      // Any other error (permissions, corrupt JSON, etc.) is unexpected
+      console.log('Unexpected error reading token file', error);
       return null;
     }
   }
